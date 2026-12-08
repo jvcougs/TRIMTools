@@ -424,6 +424,19 @@ namespace TRIMRevisionExtract
                 return;
             }
 
+            if (true == useHitList && false == objRec.IsContainer)
+            {
+                if (false == hitList?.doCheckNumber(objRec.Number))
+                {
+                    return;
+                }
+                else
+                {
+                    Console.WriteLine("{0}: hitlist record number: {1}", ++gRecCount, objRec.Name);
+                    swPerfAndLogOutfile.WriteLine("{0}: hitlist record number: {1}", gRecCount, objRec.Name);
+
+                }
+            }
             Console.WriteLine("{0}: Doing record number: {1}", ++gRecCount, objRec.Name);
             swPerfAndLogOutfile.WriteLine("{0}: Doing record number: {1}", gRecCount, objRec.Name);
             

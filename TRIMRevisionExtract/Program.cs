@@ -37,6 +37,7 @@ namespace TRIMRevisionExtract
         static string strPerfAndLogOutfile = string.Empty;
         static string strCheckListFile = string.Empty;
         static string strAuditOutfile = string.Empty;
+        static string strHitListFile = string.Empty; // HitListFile
         static string strExtractBaseDirectory = string.Empty;
         
         
@@ -63,6 +64,7 @@ namespace TRIMRevisionExtract
         static string IA_OutputFile = string.Empty;
 
         static bool doIA = false;
+        static bool useHitList = false;
 
         static Dictionary<string, string> recordHeaderTable = new Dictionary<string, string>();
         static Dictionary<string, string> recordValueTable = new Dictionary<string, string>();
@@ -81,6 +83,7 @@ namespace TRIMRevisionExtract
 
         static IA_Tools ia_tools = null;
         static CheckList checkList = null;
+        static CheckList hitList = null;
 
         static long gRecCount = 0;
         static long gActualRecordCount = 0;
@@ -243,7 +246,9 @@ namespace TRIMRevisionExtract
             strRecordsOutfile = ConfigTools.GetAppSetting("RecordsOutfile");
             strContainerOutfile = ConfigTools.GetAppSetting("ContainerOutfile");
             strPerfAndLogOutfile = ConfigTools.GetAppSetting("PerfAndLogOutfile");
-            strCheckListFile = ConfigTools.GetAppSetting("CheckListFile");
+            strCheckListFile = ConfigTools.GetAppSetting("CheckListFile"); 
+            strHitListFile = ConfigTools.GetAppSetting("HitListFile");
+
             strAuditOutfile = ConfigTools.GetAppSetting("AuditOutfile");
 
             if (strSitePrefix != string.Empty)
@@ -253,6 +258,7 @@ namespace TRIMRevisionExtract
                 strContainerOutfile = String.Format(strContainerOutfile, strSitePrefix);
                 strPerfAndLogOutfile = String.Format(strPerfAndLogOutfile, strSitePrefix);
                 strCheckListFile = String.Format(strCheckListFile, strSitePrefix);
+                strHitListFile = String.Format(strHitListFile, strSitePrefix);
                 strAuditOutfile = String.Format(strAuditOutfile, strSitePrefix, "{0}", "{1}");
             }
 
@@ -330,6 +336,15 @@ namespace TRIMRevisionExtract
                     //checkList = new CheckList(strContainerOutfile, strRecordsOutfile, strCheckListFile, strRPFileHeaders, strRPRecordHeaders);
                     checkList = new CheckList(strCheckListFile);
             }
+
+            if (TrimExtractMetadata == "true" && File.Exists(strHitListFile))
+            {
+                //checkList = new CheckList(strContainerOutfile, strRecordsOutfile, TRIMFolderFields, TRIMRecordFields);
+                //checkList = new CheckList(strContainerOutfile, strRecordsOutfile, strCheckListFile, strRPFileHeaders, strRPRecordHeaders);
+                hitList = new CheckList(strHitListFile);
+                useHitList = true;
+            }
+
 
             doIA = IA_Options_DoTrimWalk == "true" ||
                 IA_ExtractACLs == "true" ||
