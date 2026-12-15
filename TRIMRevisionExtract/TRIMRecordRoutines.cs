@@ -440,7 +440,7 @@ namespace TRIMRevisionExtract
             Console.WriteLine("{0}: Doing record number: {1}", ++gRecCount, objRec.Name);
             swPerfAndLogOutfile.WriteLine("{0}: Doing record number: {1}", gRecCount, objRec.Name);
             
-            swCheckListFile.WriteLine(objRec.Number);
+            swCheckListFile.WriteLine(objRec.LongNumber);
 
             // get all document payload associated with this record
             if (objRec != null)

@@ -6,7 +6,7 @@ using System.Runtime.InteropServices;
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
 [assembly: AssemblyTitle("TRIMRevisionExtract")]
-[assembly: AssemblyDescription("hitList support")]
+[assembly: AssemblyDescription("Expanded Number in checklist")]
 [assembly: AssemblyConfiguration("")]
 [assembly: AssemblyCompany("Fierce Kitty Engineering")]
 [assembly: AssemblyProduct("TRIMRevisionExtract")]
@@ -29,5 +29,5 @@ using System.Runtime.InteropServices;
 //      Build Number
 //      Revision
 //
-[assembly: AssemblyVersion("1.0.2.23")]
-[assembly: AssemblyFileVersion("1.0.2.23")]
+[assembly: AssemblyVersion("1.0.2.24")]
+[assembly: AssemblyFileVersion("1.0.2.24")]
