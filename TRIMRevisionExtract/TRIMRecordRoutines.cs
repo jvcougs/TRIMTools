@@ -191,6 +191,11 @@ namespace TRIMRevisionExtract
                     theValue = string.Empty;
                 }
 
+                if (name == "Container")
+                {
+                    theValue = rec.Container?.LongNumber;
+                }
+
                 if (type.Name == "Location")
                 {
                     FixLocation(rec, name, ref theValue);
