@@ -266,7 +266,7 @@ namespace TRIMRevisionExtract
 
                         if (strDebug == "Debug2" && !string.IsNullOrEmpty(valueString))
                         {
-                            Console.WriteLine($"Record: {rec.Number} | Field: {fieldDef.Name} | Value: {valueString}");
+                            Console.WriteLine($"Record: {rec.LongNumber} | Field: {fieldDef.Name} | Value: {valueString}");
                         }
                         // get field name and value
                         // lodge in corresponding slot in record/file value table
@@ -380,10 +380,10 @@ namespace TRIMRevisionExtract
                 return;
             }
 
-            if (lstContainerExclusionList.BinarySearch(objRec.Number) >= 0)
+            if (lstContainerExclusionList.BinarySearch(objRec.LongNumber) >= 0)
             {
-                swPerfAndLogOutfile.WriteLine("GetRecordsAndPayloadRecursive: Excluding record number: {0}", objRec.Name);
-                Console.WriteLine("GetRecordsAndPayloadRecursive: Excluding record number: {0}", objRec.Name);
+                swPerfAndLogOutfile.WriteLine("GetRecordsAndPayloadRecursive: Excluding record number: {0}", objRec.LongNumber);
+                Console.WriteLine("GetRecordsAndPayloadRecursive: Excluding record number: {0}", objRec.LongNumber);
                 return; 
             }
 
@@ -393,7 +393,7 @@ namespace TRIMRevisionExtract
             {
                 TrimMainObjectSearch objSearch = new TrimMainObjectSearch(_db, BaseObjectTypes.Record);
                 objSearch.DefaultIncludesContent = false;
-                string strSearchClause = string.Format("container:[number:{0}]", objRec.Number);
+                string strSearchClause = string.Format("container:[number:{0}]", objRec.LongNumber);
                 objSearch.SetSearchString(strSearchClause);
                 //objSearch.SelectAll();
 
@@ -412,10 +412,10 @@ namespace TRIMRevisionExtract
                 return;
             }
 
-            if (true == checkList?.doCheckNumber(objRec.Number))
+            if (true == checkList?.doCheckNumber(objRec.LongNumber))
             {
-                Console.WriteLine("GetRecordsAndPayload: {0} checklist hit!", objRec.Number);
-                swPerfAndLogOutfile.WriteLine("GetRecordsAndPayload: {0} checklist hit!", objRec.Number);
+                Console.WriteLine("GetRecordsAndPayload: {0} checklist hit!", objRec.LongNumber);
+                swPerfAndLogOutfile.WriteLine("GetRecordsAndPayload: {0} checklist hit!", objRec.LongNumber);
                 if (!objRec.IsContainer && objRec.IsElectronic)
                 {
                     gActualRecordCount++;
@@ -426,19 +426,19 @@ namespace TRIMRevisionExtract
 
             if (true == useHitList && false == objRec.IsContainer)
             {
-                if (false == hitList?.doCheckNumber(objRec.Number))
+                if (false == hitList?.doCheckNumber(objRec.LongNumber))
                 {
                     return;
                 }
                 else
                 {
-                    Console.WriteLine("{0}: hitlist record number: {1}", ++gRecCount, objRec.Name);
-                    swPerfAndLogOutfile.WriteLine("{0}: hitlist record number: {1}", gRecCount, objRec.Name);
+                    Console.WriteLine("{0}: hitlist record number: {1}", ++gRecCount, objRec.LongNumber);
+                    swPerfAndLogOutfile.WriteLine("{0}: hitlist record number: {1}", gRecCount, objRec.LongNumber);
 
                 }
             }
-            Console.WriteLine("{0}: Doing record number: {1}", ++gRecCount, objRec.Name);
-            swPerfAndLogOutfile.WriteLine("{0}: Doing record number: {1}", gRecCount, objRec.Name);
+            Console.WriteLine("{0}: Doing record number: {1}", ++gRecCount, objRec.LongNumber);
+            swPerfAndLogOutfile.WriteLine("{0}: Doing record number: {1}", gRecCount, objRec.LongNumber);
             
             swCheckListFile.WriteLine(objRec.LongNumber);
 
@@ -450,8 +450,8 @@ namespace TRIMRevisionExtract
                 if (objRec.Classification != null &&
                     objRec.Classification.Name.EndsWith("(NAP)"))
                 {
-                    swPerfAndLogOutfile.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.Number, objRec.Classification.Name);
-                    Console.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.Number, objRec.Classification.Name);
+                    swPerfAndLogOutfile.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.LongNumber, objRec.Classification.Name);
+                    Console.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.LongNumber, objRec.Classification.Name);
                 }
                 else if (objRec.IsContainer)
                 {
@@ -461,7 +461,7 @@ namespace TRIMRevisionExtract
                     {
                         fileValueTable[fileHeaderTable["ContainerHierarchy"]] =
                             objRec.ContainerHierarchy.Replace('/', '-').Replace(" > ", "\\") + "\\" +
-                            objRec.Number.Replace('/', '-') + "\\";
+                            objRec.LongNumber.Replace('/', '-') + "\\";
                     }
 
                     string line = string.Join(",", fileValueTable.Values);
@@ -491,8 +491,8 @@ namespace TRIMRevisionExtract
                 } // likely need a case for isElectronic && isContainer
                 else
                 {
-                    Console.WriteLine("Unknown status {0}: Number:{1} ", objRec.Name, objRec.Number);
-                    swPerfAndLogOutfile.WriteLine("Unknown status {0}: Number:{1} ", objRec.Name, objRec.Number);
+                    Console.WriteLine("Unknown status {0}: LongNumber:{1} ", objRec.Name, objRec.LongNumber);
+                    swPerfAndLogOutfile.WriteLine("Unknown status {0}: LongNumber:{1} ", objRec.Name, objRec.LongNumber);
 
                     gErrorRecordCount++;
                 }
@@ -516,8 +516,8 @@ namespace TRIMRevisionExtract
                     if (objRec.Classification != null &&
                         objRec.Classification.Name.EndsWith("(NAP)"))
                     {
-                        swPerfAndLogOutfile.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.Number, objRec.Classification.Name);
-                        Console.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.Number, objRec.Classification.Name);
+                        swPerfAndLogOutfile.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.LongNumber, objRec.Classification.Name);
+                        Console.WriteLine("{0} {1} has classification {2}, omitting ...", objRec.Name, objRec.LongNumber, objRec.Classification.Name);
                     }
                     else if (objRec.IsContainer)
                     {
@@ -527,7 +527,7 @@ namespace TRIMRevisionExtract
                         {
                             fileValueTable[fileHeaderTable["ContainerHierarchy"]] = 
                                 objRec.ContainerHierarchy.Replace('/','-').Replace(" > ", "\\") + "\\" +
-                                objRec.Number.Replace('/','-') + "\\";
+                                objRec.LongNumber.Replace('/','-') + "\\";
                         }
 
                         string line = string.Join(",", fileValueTable.Values);

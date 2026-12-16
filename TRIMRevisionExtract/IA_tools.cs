@@ -97,7 +97,7 @@ namespace TRIMRevisionExtract
                     docSrch.SetFilterString(DocFilter);
                     long docCount = docSrch.Count;
 
-                    string node = node_label + rec.Number + "{" + rec.RecordType.Name + "} [" + docCount + "]" + " > ";
+                    string node = node_label + rec.LongNumber + "{" + rec.RecordType.Name + "} [" + docCount + "]" + " > ";
                     leaf_node = false;
                     RecurseIA(rec, node);
                 }
@@ -129,7 +129,7 @@ namespace TRIMRevisionExtract
 
             foreach (Record rec in objSrch)
             {
-                string node = rec.Number + "{" + rec.RecordType.Name + "} > ";
+                string node = rec.LongNumber + "{" + rec.RecordType.Name + "} > ";
                 RecurseIA(rec, node);
             }
         }
@@ -397,7 +397,7 @@ namespace TRIMRevisionExtract
                 string outF = strExtractBaseDir + "\\" + rt.Name.Replace('/', '-') + "-ACL.txt";
                 StreamWriter swRecordsOutfile = new StreamWriter(outF);
 
-                swRecordsOutfile.WriteLine("{0}:{1}", rt.Number, rt.Title);
+                swRecordsOutfile.WriteLine("{0}:{1}", rt.LongNumber, rt.Title);
 
                 swRecordsOutfile.WriteLine("ViewRecord:" + rt.AccessControlList.GetAsString(((int)RecordAccess.ViewRecord)));
                 swRecordsOutfile.WriteLine("ViewDocument:" + rt.AccessControlList.GetAsString(((int)RecordAccess.ViewDocument)));
@@ -564,14 +564,14 @@ namespace TRIMRevisionExtract
 
             if (objRec.AlternativeContainers != string.Empty)
             {
-                Writer.WriteLine("{0},\"{1}\",\"{2}\"", objRec.Number, objRec.AlternativeContainers.Replace("\r\n", ";"), objRec.RelatedRecs.Replace("\r\n", ";"));
+                Writer.WriteLine("{0},\"{1}\",\"{2}\"", objRec.LongNumber, objRec.AlternativeContainers.Replace("\r\n", ";"), objRec.RelatedRecs.Replace("\r\n", ";"));
             }
 
             if (objRec.IsContainer)
             {
                 TrimMainObjectSearch objSearch = new TrimMainObjectSearch(db, BaseObjectTypes.Record);
                 //objSearch.DefaultIncludesContent = false;
-                string strSearchClause = string.Format("container:[number:{0}]", objRec.Number);
+                string strSearchClause = string.Format("container:[number:{0}]", objRec.LongNumber);
                 objSearch.SetSearchString(strSearchClause);
 
                 foreach (Record rec in objSearch)
@@ -630,7 +630,7 @@ namespace TRIMRevisionExtract
                 {
                     Classification c = objRec.Classification;
                     string cs = c?.NameString;
-                    Writer.WriteLine("{0},{1},{2},\"{3}\",{4}", objRec.Uri, objRec.Number, objRec.ContainerHierarchy, objRec.Title, cs);
+                    Writer.WriteLine("{0},{1},{2},\"{3}\",{4}", objRec.Uri, objRec.LongNumber, objRec.ContainerHierarchy, objRec.Title, cs);
                     Console.WriteLine("Hit: [{0}]", ++xCount);
                 }
 
@@ -664,7 +664,7 @@ namespace TRIMRevisionExtract
                 string disposalDate = objRec.DisposalDate.ToString();
                 string disposalMsg = objRec.DocumentDetails;
 
-                Writer.WriteLine("{0},{1},{2},{3},{4},{5}",objRec.Uri,objRec.Number,disposition,dispositionChangedDate,disposalDate,disposalMsg);
+                Writer.WriteLine("{0},{1},{2},{3},{4},{5}",objRec.Uri,objRec.LongNumber,disposition,dispositionChangedDate,disposalDate,disposalMsg);
 
                 if (recCount % 1000 == 0)
                 {
@@ -783,7 +783,7 @@ namespace TRIMRevisionExtract
             {
                 foreach (Record rec in objSearch)
                 {
-                    RecurseBranch(rec.Number);
+                    RecurseBranch(rec.LongNumber);
                 }
             }
             return sb;
@@ -835,7 +835,7 @@ namespace TRIMRevisionExtract
                     Console.WriteLine("Elapsed Time={0}, Record Count={1}", _sw.Elapsed, i);
                 }
             }
-            // srch.SetFilterString("number:" + rec.Number);
+            // srch.SetFilterString("number:" + rec.LongNumber);
             //srch.SelectByUris(x);
 
             long count = srch.Count;

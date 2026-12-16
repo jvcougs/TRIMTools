@@ -77,10 +77,10 @@ namespace TRIMRevisionExtract
         /// <returns></returns>
         private static List<revData> GetDocumentStack(Record objRec)
         {
-            if (lstContainerExclusionList.BinarySearch(objRec.Number) >= 0)
+            if (lstContainerExclusionList.BinarySearch(objRec.LongNumber) >= 0)
             {
-                swPerfAndLogOutfile.WriteLine("GetDocumentStack: Excluding record number: {0}", objRec.Number);
-                Console.WriteLine("GetDocumentStack: Excluding record number: {0}", objRec.Number);
+                swPerfAndLogOutfile.WriteLine("GetDocumentStack: Excluding record number: {0}", objRec.LongNumber);
+                Console.WriteLine("GetDocumentStack: Excluding record number: {0}", objRec .LongNumber);
                 return null;
             }
 
@@ -96,17 +96,17 @@ namespace TRIMRevisionExtract
             if (objRec.EStoreId.Contains("TRANSFER_"))
             {
                 // your docs have transfer lock problems
-                Console.WriteLine("GetDocumentStack: encountered a document store transfer lock for record number {0}. Abandoning this stack.", objRec.Number);
-                swPerfAndLogOutfile.WriteLine("GetDocumentStack: encountered a document store transfer lock for record number {0}. Abandoning this stack.", objRec.Number);
+                Console.WriteLine("GetDocumentStack: encountered a document store transfer lock for record number {0}. Abandoning this stack.", objRec.LongNumber);
+                swPerfAndLogOutfile.WriteLine("GetDocumentStack: encountered a document store transfer lock for record number {0}. Abandoning this stack.", objRec.LongNumber);
                 return null;
             }
 
             if (sIndex < 0)
             {
-                swPerfAndLogOutfile.WriteLine("GetDocumentStack: We shouldn't be here!: {0}", objRec.Number);
-                Console.WriteLine("GetDocumentStack: We shouldn't be here!: {0}", objRec.Number);
-                int wtf = lstContainerExclusionList.BinarySearch(objRec.Number);
-                Console.WriteLine("GetDocumentStack: lstContainerExclusionList.BinarySearch({0}) returns {1}", objRec.Number, wtf);
+                swPerfAndLogOutfile.WriteLine("GetDocumentStack: We shouldn't be here!: {0}", objRec.LongNumber);
+                Console.WriteLine("GetDocumentStack: We shouldn't be here!: {0}", objRec.LongNumber);
+                int wtf = lstContainerExclusionList.BinarySearch(objRec.LongNumber);
+                Console.WriteLine("GetDocumentStack: lstContainerExclusionList.BinarySearch({0}) returns {1}", objRec.LongNumber, wtf);
 
                 return null;
             }

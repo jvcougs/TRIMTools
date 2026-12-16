@@ -59,10 +59,10 @@ namespace TRIMRevisionExtract
 
         private static void GetAuditHistoryRecursive(Record objRec)
         {
-            if (lstContainerExclusionList.BinarySearch(objRec.Number) >= 0)
+            if (lstContainerExclusionList.BinarySearch(objRec.LongNumber) >= 0)
             {
-                swPerfAndLogOutfile.WriteLine("GetAuditHistoryRecursive: Excluding record number: {0}", objRec.Name);
-                Console.WriteLine("GetAuditHistoryRecursive: Excluding record number: {0}", objRec.Name);
+                swPerfAndLogOutfile.WriteLine("GetAuditHistoryRecursive: Excluding record number: {0}", objRec.LongNumber);
+                Console.WriteLine("GetAuditHistoryRecursive: Excluding record number: {0}", objRec.LongNumber);
                 return;
             }
 
@@ -71,7 +71,7 @@ namespace TRIMRevisionExtract
             if (objRec.IsContainer)
             {
                 TrimMainObjectSearch objSearch = new TrimMainObjectSearch(_db, BaseObjectTypes.Record);
-                string strSearchClause = string.Format("container:[number:{0}]", objRec.Number);
+                string strSearchClause = string.Format("container:[number:{0}]", objRec.LongNumber);
                 objSearch.SetSearchString(strSearchClause);
                 //objSearch.SelectAll();
 
@@ -84,8 +84,8 @@ namespace TRIMRevisionExtract
 
         private static void GetAuditHistoryForRecord(Record objRec)
         {
-            Console.WriteLine("{0}: Doing record number: {1}", ++gRecCount, objRec.Name);
-            swPerfAndLogOutfile.WriteLine("{0}: Doing record number: {1}", gRecCount, objRec.Name);
+            Console.WriteLine("{0}: Doing record number: {1}", ++gRecCount, objRec.LongNumber);
+            swPerfAndLogOutfile.WriteLine("{0}: Doing record number: {1}", gRecCount, objRec.LongNumber);
 
             // get all document payload associated with this record
             if (objRec != null)
@@ -113,8 +113,8 @@ namespace TRIMRevisionExtract
         {
             if (strDebug == "debug2")
             {
-                Console.WriteLine("Audit event data: {0} audit events for record {1}.", theValue, rec.Number);
-                swPerfAndLogOutfile.WriteLine("Audit event data: {0} audit events for record {1}.", theValue, rec.Number);
+                Console.WriteLine("Audit event data: {0} audit events for record {1}.", theValue, rec.LongNumber);
+                swPerfAndLogOutfile.WriteLine("Audit event data: {0} audit events for record {1}.", theValue, rec.LongNumber);
             }
 
             theValue = theValue.Replace("\"", "'");
@@ -133,7 +133,7 @@ namespace TRIMRevisionExtract
                 return string.Empty;
             }
 
-            string name = rec.Number.Replace('/', '_').Replace('\\', '_');
+            string name = rec.LongNumber.Replace('/', '_').Replace('\\', '_');
             string strRecAuditImportFile = string.Format(strAuditOutfile, name, rec.Uri);
             StreamWriter swRecAuditOutfile = new StreamWriter(strRecAuditImportFile);
             swRecAuditOutfile.AutoFlush = true;
@@ -144,8 +144,8 @@ namespace TRIMRevisionExtract
 
             if (strDebug == "debug2")
             {
-                Console.WriteLine("There are {0} audit events for record {1}.", srch.Count, rec.Number);
-                swPerfAndLogOutfile.WriteLine("There are {0} audit events for record {1}.", srch.Count, rec.Number);
+                Console.WriteLine("There are {0} audit events for record {1}.", srch.Count, rec.LongNumber);
+                swPerfAndLogOutfile.WriteLine("There are {0} audit events for record {1}.", srch.Count, rec.LongNumber);
             }
 
             foreach (History h in srch)
@@ -160,12 +160,12 @@ namespace TRIMRevisionExtract
                     string strUpdater = SanitiseFieldValue(lubName);
                     string strDateUpdated = h.LastUpdatedOn.ToString();
 
-                    swRecAuditOutfile.WriteLine("{0},{1},{2},{3},{4},{5}", strEvent, h.ForObjectUri, rec.Number, strUpdater, strDateUpdated, hs);
+                    swRecAuditOutfile.WriteLine("{0},{1},{2},{3},{4},{5}", strEvent, h.ForObjectUri, rec.LongNumber, strUpdater, strDateUpdated, hs);
                 }
                 catch (Exception ex)
                 {
                     swRecAuditOutfile.WriteLine("Exception caught, sorry!");
-                    swPerfAndLogOutfile.WriteLine("Exception caught: Rec: {0}, {1}", rec.Uri, rec.Number);
+                    swPerfAndLogOutfile.WriteLine("Exception caught: Rec: {0}, {1}", rec.Uri, rec.LongNumber);
                     swPerfAndLogOutfile.WriteLine("excetion was: ",ex.ToString());
                 }
             }
